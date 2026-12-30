@@ -20,8 +20,8 @@ Client Device (Work Computer): `W11-CL01`
   * Signed up for a free Developer account.
     * Selected `Applications for internal use> all areas> Configurable sandbox`
   * Made an account and a custom domain name for the cloud environment.
-    * Domain name: `pbitsupport.onmicrosoft.com`
-    * Admin account: `Admin@pbitsupport.onmicrosoft.com`
+    * Domain name: `contoso.onmicrosoft.com`
+    * Admin account: `Admin@contoso.onmicrosoft.com`
 
 > **Evidence:** See **Microsoft 365 Admin Center Dashboard**
 <img src="Screenshots/M365%20E5%20configurable%20sandbox%20account.png" alt="M365 Admin Center" width="70%">
@@ -71,19 +71,19 @@ Then I ran into a Storage controller `Error (VERR_DISK_FULL)` on VirtualBox
 * Downloaded Entra Connect from the [Microsoft Download Center](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted)
   * Read and followed the current best practices listed by [Microsoft Learn](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-roadmap#install-azure-ad-connect)
   * Used Connect Sync as it covers the scope of the lab environment  
-* Running Connect Sync showed my `lab.local` domain was not routable via the internet, and that I would need to register with a domain registrar. This is out of scope of this lab so instead i added `pbitsupport.onmicrosoft.com` as an alternative UPN suffix.
-  * Added `pbitsupport.onmicrosoft.com` by going to
+* Running Connect Sync showed my `lab.local` domain was not routable via the internet, and that I would need to register with a domain registrar. This is out of scope of this lab so instead i added `contoso.onmicrosoft.com` as an alternative UPN suffix.
+  * Added `contoso.onmicrosoft.com` by going to
     * `Active Directory Domains and Trusts > on top folder Right click - Properties > added alternative UPN suffix.`
-  * On `Active Directory Users and Computers`, updated all users under both Lab_Admins and Lab_Users to now use `pbitsupport.onmicrosoft.com` as the UPN suffix by
-    * `Lab_Admins > Ctrl + A > Right click - Properties > Account > check UPN Suffix > pbitsupport.onmicrosoft.com `
+  * On `Active Directory Users and Computers`, updated all users under both Lab_Admins and Lab_Users to now use `contoso.onmicrosoft.com` as the UPN suffix by
+    * `Lab_Admins > Ctrl + A > Right click - Properties > Account > check UPN Suffix > contoso.onmicrosoft.com `
    
-> Notice: In a real enterprise environment, we would have had a real domain to map these users onto to maintain the `@lab.local`. Due to that being out of the scope of this lab series, I instead opted to map the existing and future accounts to use the alternate UPN of `@pbitsupport.onmicrosoft.com`. In my lab environment, I would then start a Change Management Plan to use this new domain to sign in and to change all onboarding to reflect the change. This was done to establish a seamless Single Sign-On (SSO) experience and to eliminate authentication errors. <BR><BR>
+> Notice: In a real enterprise environment, we would have had a real domain to map these users onto to maintain the `@lab.local`. Due to that being out of the scope of this lab series, I instead opted to map the existing and future accounts to use the alternate UPN of `@contoso.onmicrosoft.com`. In my lab environment, I would then start a Change Management Plan to use this new domain to sign in and to change all onboarding to reflect the change. This was done to establish a seamless Single Sign-On (SSO) experience and to eliminate authentication errors. <BR><BR>
 > Currently, users can use:
 > * `first.last@lab.local` Works on local accounts and file shares, but should instead use the new login now
-> * `first.last@pbitsupport.onmicrosoft.com` Works on local accounts, file shares, and O365, Entra, and email. This login will be the default used in this environment from now on 
+> * `first.last@contoso.onmicrosoft.com` Works on local accounts, file shares, and O365, Entra, and email. This login will be the default used in this environment from now on 
 
 * Went through the rest of the Connect Sync Express setup
-  * Cloud admin account: `Admin@pbitsupport.onmicrosoft.com`
+  * Cloud admin account: `Admin@contoso.onmicrosoft.com`
   * Local admin account: `LAB\Administrator`
   * Left everything else default
  
@@ -171,7 +171,7 @@ Then I ran into a Storage controller `Error (VERR_DISK_FULL)` on VirtualBox
 | :--- | :--- | :--- |
 | Directory Synchronization Known Issues | Microsoft identified a [known issue](https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3692msgdesc) in Windows Server 2025 where applications using DirSync (like Entra Connect) could fail to sync fully without specific patching. | Researched documentation on Microsoft Learn and verified that `KB5068861` was already installed on the local DC. This ensured a stable baseline before proceeding with the cloud integration | 
 | Virtual Machine [`VERR_DISK_FULL`](Screenshots/Error%20(VERR_DISK_FULL).png) error. | The physical host SSD ran out of [storage capacity](Screenshots/Host%20PC%20Storage%20Full.png) during the KB5070773 update, preventing the update and potentially leaving security vulnerabilities. | To resolve, I cleaned files from the Host device. Verified by successfully resuming the VM and finishing the [OS update](Screenshots/DC%20Windows%20Patch%20Updated.png). |
-| Entra Sync issue with [Non-Routable Domain](Screenshots/Lab.local%20non-routable.png) (lab.local) | Entra ID can only verify publicly hosted domains, so the private `@lab.local` accounts could not be used. This would prevent users from signing into cloud services with their local IDs. | Added `@pbitsupport.onmicrosoft.com` as an alternative [UPN suffix](Screenshots/UPN%20update.png) and updated all user accounts to use that new domain as the primary. Verified change went live on [Entra ID](Screenshots/Lab.local%20non-routable%20error%20fixed.png), ensuring a seamless Single Sign-On (SSO) |
+| Entra Sync issue with [Non-Routable Domain](Screenshots/Lab.local%20non-routable.png) (lab.local) | Entra ID can only verify publicly hosted domains, so the private `@lab.local` accounts could not be used. This would prevent users from signing into cloud services with their local IDs. | Added `@contoso.onmicrosoft.com` as an alternative [UPN suffix](Screenshots/UPN%20update.png) and updated all user accounts to use that new domain as the primary. Verified change went live on [Entra ID](Screenshots/Lab.local%20non-routable%20error%20fixed.png), ensuring a seamless Single Sign-On (SSO) |
 | Had Issues adding devices to Intune | None of my 101 users had an active license, so they could do Entra Join, but not MDM Enrollment | I have 25 Microsoft 365 E5 Developer licenses. I [assigned 3 of them](Screenshots/Limited%20Licenses%20Assigned.png), but will need to cycle these as I have 101 users. | 
 | License assignment "invalid Usage Location" | Synced users had a null 'Usage Location' attribute, blocking license assignment. | Manually updated Usage Location to 'United States' in M365 Admin Center to satisfy regional compliance. |
 | GPO Lockout (Settings) | "Disable Settings" GPO prevented manual Intune sync on the client VM. | Utilized an account from the SG_IT_Support group (excluded from the GPO) to perform the initial MDM registration. |

@@ -87,7 +87,7 @@ This repository contains a comprehensive, three-part technical lab series simula
 
 ### Cloud Integration & Hybrid Identity
 * **Hybrid Directory Synchronization:** Deployed **Microsoft Entra Connect Sync** to bridge the on-premises Windows Server 2025 environment with Microsoft 365, successfully synchronizing 100+ Active Directory users and security groups to the cloud.
-* **Seamless Single Sign-On (SSO):** Resolved non-routable domain (`lab.local`) limitations by configuring alternative UPN suffixes (`@pbitsupport.onmicrosoft.com`) across all local accounts, establishing a unified login for local file shares, Entra ID, and M365 email.
+* **Seamless Single Sign-On (SSO):** Resolved non-routable domain (`lab.local`) limitations by configuring alternative UPN suffixes (`@contoso.onmicrosoft.com`) across all local accounts, establishing a unified login for local file shares, Entra ID, and M365 email.
 
 ### Modern Endpoint Management (MDM)
 * **Intune Device Enrollment:** Configured **Hybrid Microsoft Entra Join** via Group Policy and Entra Connect, successfully enrolling Windows 11 client devices into Microsoft Intune for cloud-based Mobile Device Management.

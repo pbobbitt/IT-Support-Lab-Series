@@ -47,7 +47,7 @@ This script also handled assigning each new user to their correct departmental S
       Import-Csv $csvPath | ForEach-Object {
           
           # Set a default password (For this lab they will not have to change it at first login)
-          $Password = ConvertTo-SecureString "Testlab1" -AsPlainText -Force
+          $Password = ConvertTo-SecureString "<your-lab-password>" -AsPlainText -Force
           
           # 3. Create the User in the Lab_Users OU
           New-ADUser -Name "$($_.Firstname) $($_.Lastname)" `
