@@ -36,7 +36,7 @@ The primary objective of this phase was to seamlessly connect a local Windows Se
 ###   **Hybrid Identity Deployment & Directory Synchronization:**
   * Integrated on-premises Active Directory with Microsoft Entra ID using the Entra Connect tool. Successfully migrated 100 users and 3 departmental security groups to the cloud, enabling employees to use a Single Sign-On (SSO) login for both local and cloud services.
 ###   **Enterprise Cloud Provisioning & Domain Routing:**
-  * Provisioned a Microsoft 365 Enterprise environment and resolved non-routable private domain limitations (`lab.local`). Mapped all user accounts to a valid, public UPN suffix (`@contoso.onmicrosoft.com`) to allow secure internet-based authentication.
+  * Provisioned a Microsoft 365 Enterprise environment and resolved non-routable private domain limitations (`lab.local`). Mapped all user accounts to a valid, public UPN suffix (`@pbitsupport.onmicrosoft.com`) to allow secure internet-based authentication.
 ###   **Zero-Touch Remote Device Management (MDM):**
   * Configured Microsoft Intune to manage company hardware over the internet. Deployed automated Configuration Profiles that instantly push corporate web settings and security baselines to specific departments (HR, Finance) upon user login.
 ###   **Advanced Infrastructure Troubleshooting:**
